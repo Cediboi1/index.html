@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <title>Empty Wishes Well – Toskovat</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      font-family: system-ui, sans-serif;
+      background: #0e0e0e;
+      color: #f2f2f2;
+      margin: 0;
+      padding: 24px;
+    }
+    h1 {
+      font-size: 1.8rem;
+      margin-bottom: 0.2em;
+    }
+    h2 {
+      margin-top: 2em;
+      font-size: 1.2rem;
+      border-bottom: 1px solid #333;
+      padding-bottom: 4px;
+    }
+    .brand {
+      color: #aaa;
+      font-size: 0.9rem;
+      letter-spacing: 0.1em;
+    }
+    .notes span {
+      display: inline-block;
+      margin: 6px 6px 0 0;
+      padding: 6px 10px;
+      border: 1px solid #444;
+      border-radius: 20px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .notes span:hover {
+      background: #f2f2f2;
+      color: #000;
+    }
+    .selected {
+      background: #f2f2f2;
+      color: #000;
+    }
+    .footer {
+      margin-top: 3em;
+      font-size: 0.8rem;
+      color: #777;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Empty Wishes Well</h1>
+  <div class="brand">TOSKOVAT</div>
+
+  <h2>Kopfnote</h2>
+  <div class="notes">
+    <span>Metallische Akkorde</span>
+    <span>Ozonic Notes</span>
+    <span>Kalter Rauch</span>
+  </div>
+
+  <h2>Herznote</h2>
+  <div class="notes">
+    <span>Staubige Blumen</span>
+    <span>Asche</span>
+    <span>Verblasste Süße</span>
+  </div>
+
+  <h2>Basisnote</h2>
+  <div class="notes">
+    <span>Trockenes Holz</span>
+    <span>Ambra</span>
+    <span>Mineralische Wärme</span>
+  </div>
+
+  <h2>Interaktion</h2>
+  <p>Welche Note nimmst du gerade am stärksten wahr?</p>
+
+  <div class="notes" id="interactive">
+    <span>Rauch</span>
+    <span>Asche</span>
+    <span>Mineralisch</span>
+    <span>Trocken</span>
+    <span>Kühl</span>
+  </div>
+
+  <div class="footer">
+    Scan → Wahrnehmen → Interpretieren  
+  </div>
+
+<script>
+  document.querySelectorAll('#interactive span').forEach(note => {
+    note.addEventListener('click', () => {
+      document.querySelectorAll('#interactive span')
+        .forEach(n => n.classList.remove('selected'));
+      note.classList.add('selected');
+    });
+  });
+</script>
+
+</body>
+</html>
